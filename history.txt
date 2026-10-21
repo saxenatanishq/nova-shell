@@ -1,0 +1,4 @@
+clear
+exit
+clear
+exit

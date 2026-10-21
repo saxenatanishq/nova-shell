@@ -1,0 +1,3 @@
+/home/tanishq-saxena/Documents/Tanishq/CPP_Projects/nova-shell/build/CMakeFiles/nova.dir
+/home/tanishq-saxena/Documents/Tanishq/CPP_Projects/nova-shell/build/CMakeFiles/edit_cache.dir
+/home/tanishq-saxena/Documents/Tanishq/CPP_Projects/nova-shell/build/CMakeFiles/rebuild_cache.dir
