@@ -24,6 +24,7 @@ std::string_view get_ending(std::string_view);
 void enableRawMode(termios&);
 void disableRawMode(const termios&);
 void handle_auto_complete(std::string &);
+std::string_view find_longest(std::span<const std::string>, std::string_view);
 int handle_cmds(std::span<std::string>, bool);
 std::vector<std::span<std::string>> split_commands(std::span<std::string>);
 void execute_complete_statement(std::vector<std::string>&, std::string &, bool&, std::vector<std::string>&);

@@ -1,0 +1,65 @@
+name: C++23 CI & Benchmark Suite
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build & Smoke Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libreadline-dev libbenchmark-dev
+
+      - name: Install Dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install cmake readline google-benchmark
+
+      - name: Configure CMake
+        run: |
+          if [ "$RUNNER_OS" == "macOS" ]; then
+            cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix readline)"
+          else
+            cmake -B build -DCMAKE_BUILD_TYPE=Release
+          fi
+
+      - name: Build Targets
+        run: cmake --build build --config Release -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)
+
+      - name: Smoke Test Shell Binary
+        run: |
+          test -x ./build/nova
+
+      - name: Run Benchmark Suite (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if [ -x ./build/nova_bench ]; then
+            ./build/nova_bench --benchmark_min_time=0.05s --benchmark_out=benchmark_results.json --benchmark_out_format=json
+          fi
+
+      - name: Upload Benchmark Artifact
+        if: runner.os == 'Linux' && hashFiles('benchmark_results.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: latency-benchmark-report
+          path: benchmark_results.json
+          retention-days: 14

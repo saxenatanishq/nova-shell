@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/nova.dir/src/builtin.cpp.o CMakeFiles/nova.dir/src/executor.cpp.o CMakeFiles/nova.dir/src/main.cpp.o CMakeFiles/nova.dir/src/parser.cpp.o CMakeFiles/nova.dir/src/utils.cpp.o -o nova  -lreadline 

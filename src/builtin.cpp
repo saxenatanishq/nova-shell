@@ -59,7 +59,10 @@ void handle_cd(std::span<std::string> cmds){
         std::cerr << "Too many args for cd command" << std::endl;
         return;
     }else if(cmds.size() == 1){
-        chdir(std::getenv("HOME"));
+        if(chdir(std::getenv("HOME"))!=0){
+            perror("HOME");
+            return;
+        }
     }else{
         if(cmds[1][0] == '~'){
             std::string expanded_address;
