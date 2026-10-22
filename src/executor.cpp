@@ -83,7 +83,7 @@ std::vector<std::string> get_all_possibles(std::string_view cmd){
     // look for executables in the chached PATH
     const auto& paths = get_cached_path();
     for(const auto& p:paths){
-      for(const auto& entry: fs::directory_iterator(p)){
+      for(const auto& entry: fs::directory_iterator(p, ec)){
         const std::string& full_path = entry.path().native();
         size_t pos = full_path.rfind('/');
         std::string_view fname = (pos == std::string::npos) ? full_path : std::string_view(full_path).substr(pos + 1);
